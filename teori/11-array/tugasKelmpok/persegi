@@ -1,0 +1,39 @@
+{ Program: persegiPanjang }
+{ Menghitung luas dan keliling persegi panjang }
+
+KAMUS GLOBAL
+  type geometry < area, perimeter : integer >
+
+  type rectangle <
+      length, width : integer
+      color         : string
+      property      : geometry
+  >
+
+procedure isiData (in/out persegi : rectangle)
+{ I.S. : data persegi telah siap pada piranti masukan (length, width, dan color)
+  F.S. : length, width, dan color dari persegi telah terisi dari masukan }
+KAMUS LOKAL
+  { tidak ada }
+ALGORITMA
+  input(persegi.length, persegi.width, persegi.color)
+endprocedure
+
+procedure hitung (in/out persegi : rectangle)
+{ I.S. : terdefinisi data persegi (length, width, dan color)
+  F.S. : area dan perimeter dari persegi berisi luas dan keliling dari persegi }
+KAMUS LOKAL
+  { tidak ada }
+ALGORITMA
+  persegi.property.area      <- persegi.length * persegi.width
+  persegi.property.perimeter <- 2 * (persegi.length + persegi.width)
+endprocedure
+
+{ PROGRAM UTAMA }
+program persegiPanjang
+KAMUS
+  persegi : rectangle
+ALGORITMA
+  isiData(persegi)
+  hitung(persegi)
+  output(persegi.property.area, persegi.property.perimeter)
